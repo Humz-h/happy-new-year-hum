@@ -1,622 +1,1022 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<title>Happy New Year 2026 🎆</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090712">
+<title>Happy New Year</title>
 <style>
-html, body {
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    background: radial-gradient(ellipse at center, #1a0033 0%, #0a0011 50%, #000 100%);
-    height: 100%;
-    font-family: 'Segoe UI', sans-serif;
-    color: white;
+:root {
+  color-scheme: dark;
+  --ink: #fff8e9;
+  --muted: #c7bfd2;
+  --gold: #ffd36e;
+  --pink: #ff719d;
+  --blue: #71d8ff;
 }
-
-/* ===== STARS ===== */
-.star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: white;
-    border-radius: 50%;
-    box-shadow: 0 0 4px rgba(255,255,255,0.8), 0 0 8px rgba(255,255,255,0.5);
-    z-index: 1;
-    animation: twinkle 3s infinite;
+* { box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; margin: 0; }
+body {
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(83, 38, 111, .35), transparent 47%),
+    radial-gradient(ellipse at 12% 86%, rgba(22, 77, 105, .16), transparent 36%),
+    linear-gradient(155deg, #080711 0%, #100a1b 52%, #090711 100%);
 }
-
-.star.small {
-    width: 1px;
-    height: 1px;
-    box-shadow: 0 0 2px rgba(255,255,255,0.8), 0 0 4px rgba(255,255,255,0.5);
+body::before, body::after {
+  position: fixed;
+  z-index: 0;
+  width: 34rem;
+  height: 34rem;
+  content: "";
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .12;
 }
-
-.star.medium {
-    width: 2px;
-    height: 2px;
-    box-shadow: 0 0 4px rgba(255,255,255,0.9), 0 0 8px rgba(255,255,255,0.6), 0 0 12px rgba(255,255,255,0.3);
+body::before { top: -23rem; left: -10rem; background: #665cff; }
+body::after { right: -15rem; bottom: -24rem; background: #e958a1; }
+#sky {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-
-.star.large {
-    width: 3px;
-    height: 3px;
-    box-shadow: 0 0 6px rgba(255,255,255,1), 0 0 12px rgba(255,255,255,0.7), 0 0 18px rgba(255,255,255,0.4);
+.page {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr auto;
+  width: min(100% - 40px, 1120px);
+  margin-inline: auto;
+  padding: clamp(22px, 4vh, 42px) 0 clamp(18px, 4vh, 38px);
 }
-
-@keyframes twinkle {
-    0%, 100% { 
-        opacity: 0.3;
-        transform: scale(1);
-    }
-    50% { 
-        opacity: 1;
-        transform: scale(1.2);
-    }
+.topline, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
 }
-/* ===== COUNTDOWN ===== */
-#countdown {
-    position: absolute;
-    top: 18%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    display: flex;
-    gap: 16px;
-    padding: 16px 26px;
-    background: rgba(0,0,0,0.4);
-    border-radius: 16px;
-    backdrop-filter: blur(8px);
-    transition: opacity 1s ease, transform 1s ease;
+.brand, .sound-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }
-#countdown.hide {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-20px);
+.brand-mark {
+  display: grid;
+  width: 30px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(255, 211, 110, .32);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 0;
+  box-shadow: 0 0 22px rgba(255, 211, 110, .12);
 }
-.time-box { text-align: center; min-width: 90px; }
-.time-separator {
-    font-size: 58px;
-    font-weight: 800;
-    color: white;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    padding: 0 8px;
+.sound-button {
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 999px;
+  background: rgba(255,255,255,.045);
+  cursor: pointer;
+  letter-spacing: .04em;
+  text-transform: none;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
-.number { font-size: 58px; font-weight: 800; }
-.label { font-size: 13px; opacity: .7; }
-
-/* ===== BUTTON ===== */
-#testBtn {
-    display: none;
+.sound-button:hover, .sound-button:focus-visible {
+  color: var(--ink);
+  border-color: rgba(255,211,110,.5);
+  background: rgba(255,211,110,.09);
+  outline: none;
 }
-
-#testBtn:hover {
-    box-shadow: 0 15px 60px rgba(255,170,0,1), 0 0 50px rgba(255,200,0,.8), 0 0 90px rgba(255,150,0,.6);
-    transform: translateX(-50%) scale(1.05);
+.sound-icon { width: 17px; height: 17px; fill: currentColor; }
+.scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 0;
+  text-align: center;
 }
-
-@keyframes buttonGlow {
-    0% {
-        box-shadow: 0 10px 40px rgba(255,170,0,.8), 0 0 30px rgba(255,200,0,.6), 0 0 60px rgba(255,150,0,.4);
-    }
-    100% {
-        box-shadow: 0 15px 50px rgba(255,170,0,1), 0 0 40px rgba(255,200,0,.8), 0 0 80px rgba(255,150,0,.6);
-    }
+.hero {
+  width: min(100%, 820px);
+  transform: translateY(-1vh);
 }
-
-/* ===== YEAR ===== */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 0 0 18px;
+  color: #e3c9a0;
+  font-size: clamp(10px, 1.3vw, 12px);
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+.eyebrow::before, .eyebrow::after {
+  width: clamp(20px, 5vw, 54px);
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255,211,110,.75));
+}
+.eyebrow::after { transform: rotate(180deg); }
 #year {
-    position: absolute;
-    top: 45%;
-    width: 100%;
-    text-align: center;
-    font-size: 120px;
-    font-weight: 900;
-    z-index: 10;
-    background: linear-gradient(180deg,#fff,#ffd700,#ff8c00);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 30px rgba(255,200,0,0.3), 0 0 20px rgba(255,150,0,0.2), 0 0 10px rgba(255,200,0,0.2);
-    filter: drop-shadow(0 0 5px rgba(255,200,0,0.2));
-    animation: yearGlow 3s ease-in-out infinite alternate;
-    transition: top 0s, transform 0s;
+  margin: 0;
+  color: var(--gold);
+  font-size: clamp(108px, 22vw, 244px);
+  font-weight: 850;
+  letter-spacing: -.085em;
+  line-height: .87;
+  background: linear-gradient(180deg, #fff7d8 5%, #ffd36e 46%, #f0a942 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 9px 35px rgba(255,177,69,.2));
+  animation: year-arrive 1.1s cubic-bezier(.16,1,.3,1) both;
 }
-
-@keyframes yearGlow {
-    0% {
-        filter: drop-shadow(0 0 5px rgba(255,200,0,0.2)) brightness(1);
-        text-shadow: 0 0 30px rgba(255,200,0,0.3), 0 0 20px rgba(255,150,0,0.2), 0 0 10px rgba(255,200,0,0.2);
-    }
-    100% {
-        filter: drop-shadow(0 0 10px rgba(255,200,0,0.3)) brightness(1.05);
-        text-shadow: 0 0 40px rgba(255,200,0,0.4), 0 0 25px rgba(255,150,0,0.3), 0 0 15px rgba(255,200,0,0.25);
-    }
+.headline {
+  margin: 22px 0 0;
+  font-size: clamp(22px, 4vw, 42px);
+  font-weight: 680;
+  letter-spacing: -.045em;
+  line-height: 1.12;
 }
-
-#digit {
-    display: inline-block;
-    background: linear-gradient(180deg,#fff,#ffd700,#ff8c00);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 30px rgba(255,200,0,0.3), 0 0 20px rgba(255,150,0,0.2), 0 0 10px rgba(255,200,0,0.2);
-    filter: drop-shadow(0 0 5px rgba(255,200,0,0.2));
+.headline span {
+  color: #ffe1a0;
+  text-shadow: 0 0 30px rgba(255,195,99,.25);
 }
-
-.digit-highlight {
-    text-shadow: 0 0 40px rgba(255,200,0,0.4), 0 0 25px rgba(255,150,0,0.3), 0 0 15px rgba(255,200,0,0.25);
-    filter: brightness(1.05) drop-shadow(0 0 10px rgba(255,200,0,0.3));
-    animation: digitPulse 2s ease-in-out infinite alternate;
+.wish {
+  max-width: 630px;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: clamp(14px, 1.7vw, 17px);
+  line-height: 1.75;
+  text-wrap: pretty;
 }
-
-@keyframes digitPulse {
-    0% {
-        filter: brightness(1.05) drop-shadow(0 0 10px rgba(255,200,0,0.3));
-    }
-    100% {
-        filter: brightness(1.08) drop-shadow(0 0 15px rgba(255,200,0,0.35));
-    }
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: fit-content;
+  min-height: 43px;
+  margin: 30px auto 0;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 999px;
+  background: rgba(255,255,255,.045);
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .025em;
+  backdrop-filter: blur(12px);
+  transition: opacity .5s ease, transform .5s ease;
 }
-
-.year-zoom {
-    animation: yearPulse 1.2s ease-out;
+.countdown strong {
+  min-width: 22px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
 }
-
-@keyframes yearPulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-    100% { transform: scale(1); }
+.countdown.done { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.countdown-dot {
+  width: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4bd62;
+  box-shadow: 0 0 10px rgba(255,211,110,.65);
 }
-
-.year-fly-up {
-    animation: flyUp 3s cubic-bezier(.2,.8,.2,1) forwards;
+.footer { color: rgba(199,191,210,.65); font-size: 11px; letter-spacing: .08em; }
+.footer-note { display: flex; align-items: center; gap: 9px; }
+.footer-note::before { width: 22px; height: 1px; content: ""; background: rgba(255,211,110,.5); }
+.footer-year { font-variant-numeric: tabular-nums; }
+.celebrating .headline { animation: text-rise .9s .12s both; }
+.celebrating .wish { animation: text-rise .9s .25s both; }
+.celebrating .eyebrow { color: var(--gold); }
+@keyframes year-arrive { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes text-rise { from { opacity: .45; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) {
+  .page { width: min(100% - 32px, 1120px); padding-top: 18px; padding-bottom: 17px; }
+  .brand { font-size: 10px; letter-spacing: .12em; }
+  .brand-mark { width: 27px; }
+  .sound-button { padding: 9px 11px; font-size: 11px; }
+  .scene { padding: 20px 0; }
+  .hero { transform: translateY(-2vh); }
+  .headline { margin-top: 18px; }
+  .wish { max-width: 460px; margin-top: 14px; }
+  .countdown { margin-top: 23px; }
+  .footer { font-size: 9px; }
 }
-
-@keyframes flyUp {
-    from {
-        top: 45%;
-        transform: translateX(0) scale(1);
-    }
-    to {
-        top: 8%;
-        transform: translateX(0) scale(0.7);
-    }
+@media (max-height: 620px) {
+  .page { padding-top: 14px; padding-bottom: 12px; }
+  .scene { padding: 12px 0; }
+  .hero { transform: none; }
+  .eyebrow { margin-bottom: 10px; }
+  .headline { margin-top: 12px; }
+  .wish { margin-top: 8px; line-height: 1.5; }
+  .countdown { margin-top: 13px; }
 }
-
-#greeting {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    text-align: center;
-    font-size: clamp(32px, 5vw, 64px);
-    font-weight: 700;
-    z-index: 10;
-    opacity: 0;
-    background: linear-gradient(180deg,#fff,#ffd700,#ff8c00);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 50px rgba(255,200,0,0.8), 0 0 30px rgba(255,150,0,0.6), 0 0 15px rgba(255,200,0,0.5);
-    filter: drop-shadow(0 0 10px rgba(255,200,0,0.4));
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-
-#greeting.show {
-    animation: greetingFlyUp 3s cubic-bezier(.2,.8,.2,1) forwards, greetingGlow 3s ease-in-out infinite alternate 3s;
+/* Midnight stage: a richer, more cinematic second layer over the base layout. */
+body {
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(47, 52, 105, .4), transparent 39%),
+    radial-gradient(ellipse at 50% 100%, rgba(165, 57, 102, .16), transparent 44%),
+    linear-gradient(180deg, #080b18 0%, #11152a 56%, #21152d 100%);
 }
-
-@keyframes greetingGlow {
-    0% {
-        filter: drop-shadow(0 0 10px rgba(255,200,0,0.4)) brightness(1);
-        text-shadow: 0 0 50px rgba(255,200,0,0.8), 0 0 30px rgba(255,150,0,0.6), 0 0 15px rgba(255,200,0,0.5);
-    }
-    100% {
-        filter: drop-shadow(0 0 20px rgba(255,200,0,0.6)) brightness(1.1);
-        text-shadow: 0 0 70px rgba(255,200,0,1), 0 0 45px rgba(255,150,0,0.8), 0 0 25px rgba(255,200,0,0.7);
-    }
+body::before { top: -24rem; left: 6%; background: #457ed0; opacity: .13; }
+body::after { right: 4%; bottom: -28rem; background: #d25392; opacity: .14; }
+.page {
+  z-index: 3;
+  width: min(100% - 56px, 1320px);
+  padding-top: clamp(22px, 4vh, 44px);
+  padding-bottom: clamp(18px, 3vh, 30px);
 }
-
-#wish {
-    position: absolute;
-    top: 60%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 800px;
-    text-align: center;
-    font-size: clamp(18px, 3vw, 32px);
-    font-weight: 500;
-    z-index: 10;
-    opacity: 0;
-    color: rgba(255,255,255,0.9);
-    line-height: 1.6;
-    text-shadow: 0 0 20px rgba(255,200,0,0.5), 0 2px 10px rgba(0,0,0,0.3);
-    min-height: 1.6em;
+.topline { position: relative; z-index: 2; }
+.brand { color: #e7d9c7; letter-spacing: .2em; }
+.brand-mark {
+  width: 35px;
+  border-color: rgba(255, 210, 137, .45);
+  color: #ffe0a0;
+  background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.015));
 }
-
-#wish::after {
-    content: '|';
-    animation: blink 1s infinite;
-    opacity: 1;
+.sound-button {
+  border-color: rgba(230,222,255,.2);
+  background: rgba(18,19,39,.52);
+  color: #e8dfec;
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 8px 26px rgba(0,0,0,.14);
+  backdrop-filter: blur(14px);
 }
-
-#wish.typing::after {
-    opacity: 1;
+.sound-button:hover, .sound-button:focus-visible {
+  border-color: rgba(255,214,149,.52);
+  background: rgba(255,213,145,.1);
 }
-
-#wish.complete::after {
-    opacity: 0;
+.scene { position: relative; }
+.hero {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 900px);
+  padding: clamp(22px, 4vh, 48px) 34px 28px;
+  transform: translateY(-1.5vh);
 }
-
-@keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%; left: 50%;
+  width: min(76vw, 770px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(224,211,255,.09);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -54%);
+  box-shadow: 0 0 0 35px rgba(255,255,255,.012), 0 0 0 105px rgba(255,255,255,.009), inset 0 0 100px rgba(91,117,214,.04);
+  pointer-events: none;
 }
-
-@keyframes greetingFlyUp {
-    from {
-        opacity: 0;
-        top: 50%;
-        transform: translate(-50%, 0) scale(0.8);
-    }
-    to {
-        opacity: 1;
-        top: 22%;
-        transform: translate(-50%, 0) scale(1);
-    }
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  top: 20%; left: 50%;
+  width: min(62vw, 630px);
+  height: min(30vw, 300px);
+  border-radius: 50%;
+  content: "";
+  background: radial-gradient(ellipse, rgba(135,108,226,.17), rgba(86,111,193,.07) 43%, transparent 72%);
+  filter: blur(18px);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
-
-/* ===== ANIMATIONS ===== */
-.fly-out {
-    animation: flyOut 3s cubic-bezier(.2,.8,.2,1) forwards;
+.eyebrow {
+  gap: 14px;
+  margin-bottom: clamp(20px, 3.2vh, 34px);
+  color: #e2cda9;
+  font-size: 11px;
+  letter-spacing: .34em;
 }
-@keyframes flyOut {
-    to {
-        transform: translateY(-240px) scale(.4);
-        opacity: 0;
-    }
+.eyebrow::before, .eyebrow::after {
+  width: 36px;
+  background: linear-gradient(90deg, transparent, #dcbf8b);
 }
-
-.fly-in {
-    animation: flyIn 3.5s cubic-bezier(.2,.8,.2,1) forwards;
+#year {
+  position: relative;
+  display: inline-block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(136px, 25vw, 292px);
+  font-weight: 500;
+  letter-spacing: -.095em;
+  line-height: .78;
+  background: linear-gradient(180deg, #fff8e7 3%, #ffe6aa 27%, #eebc68 61%, #b97a4c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 12px 35px rgba(244,174,96,.24));
+  animation: year-arrive 1.25s cubic-bezier(.16,1,.3,1) both;
 }
-@keyframes flyIn {
-    from {
-        transform: translateY(260px) scale(.4);
-        opacity: 0;
-    }
-    to {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-    }
+#year::after {
+  position: absolute;
+  z-index: -1;
+  inset: 5px -5px -2px 4px;
+  content: attr(data-echo);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,233,188,.18);
+  transform: translateY(8px);
+  pointer-events: none;
 }
-
-/* ===== AUDIO ===== */
-audio {
-    display: none;
+.headline {
+  margin: clamp(22px, 3.5vh, 38px) 0 0;
+  color: #f7eee4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 4vw, 43px);
+  font-weight: 400;
+  letter-spacing: .015em;
 }
-
-/* ===== CANVAS ===== */
-canvas {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+.headline span {
+  color: #ffe4ad;
+  font-style: italic;
+  text-shadow: 0 0 32px rgba(255,194,117,.2);
+}
+.wish {
+  max-width: 560px;
+  margin-top: 14px;
+  color: rgba(237,229,239,.82);
+  font-size: clamp(14px, 1.55vw, 16px);
+  letter-spacing: .01em;
+  line-height: 1.8;
+  text-shadow: 0 1px 14px rgba(5,7,20,.42);
+}
+.countdown {
+  position: relative;
+  gap: 12px;
+  min-height: 58px;
+  margin-top: clamp(24px, 4vh, 38px);
+  padding: 9px 22px 9px 12px;
+  border: 1px solid rgba(241,224,193,.18);
+  background: linear-gradient(115deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+  color: #ddd3df;
+  box-shadow: inset 0 1px rgba(255,255,255,.07), 0 13px 40px rgba(0,0,0,.22);
+}
+.countdown-dot {
+  width: 34px;
+  background: radial-gradient(circle at 35% 30%, #fff3d3, #e8b96b 45%, #ad6e61 100%);
+  box-shadow: 0 0 0 5px rgba(255,211,110,.08), 0 0 20px rgba(255,211,110,.35);
+}
+.countdown strong {
+  min-width: 30px;
+  color: #fff0cc;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+.footer {
+  position: relative;
+  z-index: 2;
+  color: rgba(225,216,229,.66);
+  letter-spacing: .12em;
+}
+.footer-note::before { background: linear-gradient(90deg, #e3be83, transparent); }
+.footer-year { color: rgba(255,226,179,.78); }
+.skyline {
+  position: fixed;
+  z-index: 2;
+  right: 0; bottom: 0; left: 0;
+  height: clamp(110px, 18vh, 205px);
+  overflow: hidden;
+  opacity: .78;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+}
+.skyline::before {
+  position: absolute;
+  right: 0; bottom: 0; left: 0;
+  height: 100%;
+  content: "";
+  background: linear-gradient(180deg, rgba(32,29,54,.72), #0b0d18 74%);
+  clip-path: polygon(0 59%,3% 59%,3% 43%,5% 43%,5% 64%,8% 64%,8% 33%,10% 33%,10% 58%,13% 58%,13% 47%,15% 47%,15% 66%,18% 66%,18% 28%,20% 28%,20% 54%,23% 54%,23% 40%,25% 40%,25% 65%,28% 65%,28% 49%,30% 49%,30% 58%,33% 58%,33% 22%,35% 22%,35% 54%,38% 54%,38% 43%,41% 43%,41% 64%,44% 64%,44% 35%,47% 35%,47% 55%,50% 55%,50% 47%,53% 47%,53% 65%,56% 65%,56% 31%,59% 31%,59% 56%,62% 56%,62% 42%,65% 42%,65% 67%,68% 67%,68% 50%,71% 50%,71% 59%,74% 59%,74% 29%,77% 29%,77% 56%,80% 56%,80% 44%,83% 44%,83% 66%,86% 66%,86% 36%,89% 36%,89% 57%,92% 57%,92% 46%,95% 46%,95% 63%,98% 63%,98% 51%,100% 51%,100% 100%,0 100%);
+}
+.skyline::after {
+  position: absolute;
+  right: 0; bottom: 0; left: 0;
+  height: 42%;
+  content: "";
+  background: linear-gradient(180deg, rgba(10,12,24,.15), #090b14 72%);
+}
+.celebrating #year { filter: drop-shadow(0 12px 42px rgba(255,190,104,.34)); }
+#year::after { display: none; content: none; }
+.countdown {
+  width: min(100%, 570px);
+  min-height: 360px;
+  row-gap: 9px;
+}
+.countdown::before { width: clamp(340px, 40vw, 520px); }
+.countdown::after { width: clamp(300px, 35vw, 460px); }
+.countdown-kicker, .countdown-caption {
+  color: #ded2dd;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.countdown-caption {
+  margin-top: 9px;
+  color: #e4cda6;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.time-display { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2vw, 25px); }
+.time-unit { display: grid; gap: 6px; justify-items: center; }
+.time-unit strong {
+  min-width: 0;
+  margin: 0;
+  color: #fff0cc;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(58px, 9vw, 102px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .95;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 35px rgba(255,211,110,.2), 0 14px 45px rgba(0,0,0,.22);
+}
+.time-unit span { color: #c9bdcc; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.time-sep { margin-top: -17px; color: rgba(255,224,173,.58); font: 38px Georgia, serif; }
+.hero.celebrating #year {
+  width: 100%;
+  font-size: clamp(64px, 11vw, 142px);
+  letter-spacing: -.06em;
+  white-space: nowrap;
+}
+.hero:not(.celebrating) #year,
+.hero:not(.celebrating) .headline,
+.hero:not(.celebrating) .wish { display: none; }
+.hero:not(.celebrating) .eyebrow { margin-bottom: 36px; }
+.countdown {
+  position: relative;
+  display: grid;
+  width: min(100%, 480px);
+  min-height: 340px;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 0;
+  margin-top: 0;
+  padding: 46px 24px 42px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: opacity .65s ease, transform .65s ease, filter .65s ease;
+}
+.countdown::before, .countdown::after {
+  position: absolute;
+  z-index: -1;
+  top: 50%; left: 50%;
+  width: clamp(225px, 28vw, 310px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(234,216,185,.17);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 60px rgba(128,132,225,.07), inset 0 0 42px rgba(151,139,230,.055);
+}
+.countdown::after {
+  width: clamp(190px, 23vw, 260px);
+  border-color: rgba(234,216,185,.08);
+  border-style: dashed;
+  animation: ring-turn 32s linear infinite;
+}
+.countdown-dot { display: none; }
+.countdown > span:not(.countdown-dot) {
+  color: #ded2dd;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+.countdown strong {
+  display: block;
+  min-width: 0;
+  margin: 10px 0 0;
+  color: #fff0cc;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(148px, 22vw, 220px);
+  font-weight: 400;
+  letter-spacing: -.08em;
+  line-height: .88;
+  text-shadow: 0 0 35px rgba(255,211,110,.2), 0 14px 45px rgba(0,0,0,.22);
+}
+.countdown > span:last-child {
+  margin-top: 4px;
+  color: #e4cda6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .03em;
+  text-transform: none;
+}
+.countdown.done { opacity: 0; filter: blur(7px); transform: translateY(-24px) scale(.91); }
+.hero.celebrating #year {
+  display: inline-block;
+  opacity: 0;
+  animation: year-from-below 1.9s cubic-bezier(.16,1,.3,1) .12s both;
+}
+.hero.celebrating .headline { animation: text-rise 1s .75s both; }
+.hero.celebrating .wish { animation: text-rise 1s 1.05s both; }
+.hero.celebrating .eyebrow { animation: text-rise .8s both; }
+@keyframes year-from-below {
+  from { opacity: 0; transform: translateY(130px) scale(.88); filter: blur(12px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 12px 42px rgba(255,190,104,.34)); }
+}
+@keyframes ring-turn { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (max-width: 600px) {
+  .page { width: min(100% - 34px, 1320px); }
+  .hero { padding: 25px 7px 20px; transform: translateY(-2vh); }
+  .hero::before { width: 95vw; }
+  .hero::after { width: 85vw; height: 45vw; }
+  .eyebrow { margin-bottom: 28px; letter-spacing: .24em; }
+  .eyebrow::before, .eyebrow::after { width: 20px; }
+  #year { font-size: clamp(126px, 35vw, 190px); }
+  .headline { margin-top: 26px; }
+  .wish { max-width: 390px; margin-inline: auto; }
+  .skyline { height: 15vh; }
+  .hero:not(.celebrating) .eyebrow { margin-bottom: 22px; }
+  .countdown { min-height: 310px; width: 100%; padding-inline: 4px; }
+  .countdown::before { width: min(90vw, 390px); }
+  .countdown::after { width: min(80vw, 345px); }
+  .time-display { gap: clamp(6px, 2.2vw, 15px); }
+  .time-unit strong { font-size: clamp(48px, 14vw, 82px); }
+  .time-unit span { font-size: 9px; letter-spacing: .1em; }
+  .time-sep { font-size: 28px; }
+  .hero.celebrating #year { font-size: clamp(46px, 10.2vw, 68px); letter-spacing: -.045em; }
+}
+@media (max-height: 620px) {
+  .hero { padding-top: 12px; padding-bottom: 12px; }
+  .eyebrow { margin-bottom: 18px; }
+  .headline { margin-top: 20px; }
+  .countdown { min-height: 48px; margin-top: 17px; }
+}
+.countdown .time-display { width: 100%; gap: clamp(8px, 1.6vw, 24px); }
+.countdown .time-unit { min-width: 0; flex: 0 1 auto; }
+.countdown .time-unit strong {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(56px, 7.5vw, 104px);
+  line-height: .95;
+  letter-spacing: -.045em;
+}
+.countdown .time-unit span { display: block; margin: 0; font-size: 10px; letter-spacing: .14em; }
+.countdown .time-sep { flex: 0 0 auto; margin-top: -15px; }
+.hero.celebrating #year { filter: none; text-shadow: 0 12px 35px rgba(255,190,104,.2); }
+#countdown .countdown-caption {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+.aurora {
+  position: fixed;
+  z-index: 0;
+  inset: -30% -20%;
+  pointer-events: none;
+  opacity: .18;
+  filter: blur(48px) saturate(120%);
+  background:
+    radial-gradient(ellipse at 22% 40%, rgba(43,179,195,.17), transparent 28%),
+    radial-gradient(ellipse at 75% 36%, rgba(173,91,225,.19), transparent 30%),
+    radial-gradient(ellipse at 50% 76%, rgba(255,132,126,.12), transparent 34%);
+  animation: aurora-drift 28s ease-in-out infinite alternate;
+}
+body::before { animation: haze-float-a 24s ease-in-out infinite alternate; }
+body::after { animation: haze-float-b 31s ease-in-out infinite alternate; }
+.hero::before { animation: halo-breathe 8s ease-in-out infinite; }
+.hero::after { animation: halo-glow 5s ease-in-out infinite alternate; }
+.brand-mark { animation: star-turn 24s linear infinite; }
+.sound-button { transition: transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease; }
+.sound-button:hover { transform: translateY(-2px); }
+.countdown::before {
+  border: 0;
+  background: conic-gradient(from -90deg,
+    rgba(255,220,156,.75) 0deg var(--ring-angle, 360deg),
+    rgba(255,255,255,.08) var(--ring-angle, 360deg) 360deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  box-shadow: 0 0 28px rgba(255,205,133,.1);
+}
+.countdown::after { animation-duration: 54s; }
+.time-unit strong.rolling { animation: numeral-roll .34s cubic-bezier(.2,.75,.25,1); }
+.countdown-kicker { animation: kicker-breathe 3.5s ease-in-out infinite; }
+.footer-note::before { animation: footer-glint 3s ease-in-out infinite alternate; }
+.shockwave {
+  position: fixed;
+  z-index: 1;
+  top: 52%; left: 50%;
+  width: 20vmin;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,231,186,.62);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.1);
+}
+.shockwave::after {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(255,178,139,.5);
+  border-radius: inherit;
+  content: "";
+}
+.shockwave.active { animation: shockwave .95s cubic-bezier(.1,.7,.2,1) both; }
+body.celebrating .aurora { opacity: .32; animation-duration: 15s; }
+body.celebrating .hero::after { animation: celebration-glow 4s ease-in-out infinite alternate; }
+body.celebrating .brand-mark { animation-duration: 9s; }
+@keyframes aurora-drift {
+  from { transform: translate3d(-2%, -1%, 0) rotate(-3deg) scale(1); }
+  to { transform: translate3d(2%, 2%, 0) rotate(3deg) scale(1.08); }
+}
+@keyframes haze-float-a { from { transform: translate3d(-2vw, 0, 0) scale(.94); } to { transform: translate3d(5vw, 4vh, 0) scale(1.08); } }
+@keyframes haze-float-b { from { transform: translate3d(3vw, -2vh, 0) scale(1); } to { transform: translate3d(-4vw, -5vh, 0) scale(1.1); } }
+@keyframes halo-breathe { 0%,100% { opacity: .7; scale: .98; } 50% { opacity: 1; scale: 1.035; } }
+@keyframes halo-glow { from { opacity: .55; filter: blur(22px); } to { opacity: 1; filter: blur(12px); } }
+@keyframes celebration-glow { from { opacity: .65; transform: translateX(-50%) scale(.92); } to { opacity: 1; transform: translateX(-50%) scale(1.12); } }
+@keyframes star-turn { to { rotate: 360deg; } }
+@keyframes numeral-roll { 0% { opacity: .45; transform: translateY(-12px) rotateX(-32deg); filter: blur(3px); } 100% { opacity: 1; transform: translateY(0) rotateX(0); filter: blur(0); } }
+@keyframes kicker-breathe { 0%,100% { opacity: .72; letter-spacing: .24em; } 50% { opacity: 1; letter-spacing: .3em; } }
+@keyframes footer-glint { from { opacity: .4; transform: scaleX(.7); transform-origin: left; } to { opacity: .95; transform: scaleX(1.25); transform-origin: left; } }
+@keyframes shockwave { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.1); } 14% { opacity: .85; } 100% { opacity: 0; transform: translate(-50%,-50%) scale(12); } }
+@media (max-width: 600px) {
+  .aurora { inset: -18% -45%; }
+  .shockwave { width: 34vmin; }
 }
 </style>
 </head>
-
 <body>
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="shockwave" id="shockwave" aria-hidden="true"></div>
+<div class="skyline" aria-hidden="true"></div>
+<main class="page">
+  <header class="topline">
+    <div class="brand"><span class="brand-mark">✦</span><span>Đêm giao thừa</span></div>
+    <button class="sound-button" id="soundButton" type="button" aria-pressed="false">
+      <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a3.5 3.5 0 0 0-2-3.16v6.32a3.5 3.5 0 0 0 2-3.16zM14.5 3.77v2.06a7 7 0 0 1 0 12.34v2.06a9 9 0 0 0 0-16.46z"/></svg>
+      <span id="soundLabel">Bật nhạc</span>
+    </button>
+  </header>
 
-<div id="countdown">
-    <div class="time-box"><div class="number" id="hours">00</div><div class="label">Giờ</div></div>
-    <span class="time-separator">:</span>
-    <div class="time-box"><div class="number" id="minutes">00</div><div class="label">Phút</div></div>
-    <span class="time-separator">:</span>
-    <div class="time-box"><div class="number" id="seconds">00</div><div class="label">Giây</div></div>
-</div>
+  <section class="scene" aria-label="Chúc mừng năm mới">
+    <div class="hero" id="hero">
+      <p class="eyebrow" id="eyebrow">Sắp sang năm mới</p>
+      <h1 id="year" data-echo="2027">2027</h1>
+      <p class="headline"><span>Happy New Year</span></p>
+      <p class="wish">Chúc mọi người một năm mới bình an, nhiều niềm vui và có thật nhiều khoảnh khắc đáng nhớ.</p>
+      <div class="countdown" id="countdown" aria-live="polite">
+        <span class="countdown-kicker">ĐẾN KHOẢNH KHẮC GIAO THỪA</span>
+        <div class="time-display">
+          <div class="time-unit"><strong id="hours">00</strong><span>Giờ</span></div>
+          <i class="time-sep" aria-hidden="true">:</i>
+          <div class="time-unit"><strong id="minutes">00</strong><span>Phút</span></div>
+          <i class="time-sep" aria-hidden="true">:</i>
+          <div class="time-unit"><strong id="seconds">00</strong><span>Giây</span></div>
+        </div>
+        <span class="countdown-caption">Đếm ngược chào năm mới</span>
+      </div>
+    </div>
+  </section>
 
-<button id="testBtn">BẮT ĐẦU</button>
-
-<div id="year">202<span id="digit">5</span></div>
-<div id="greeting">Happy New Year</div>
-<div id="wish">Chúc mọi người một năm mới tràn đầy niềm vui, hạnh phúc và thành công. Mong những ước mơ của mọi người sẽ thành hiện thực và mọi điều tốt đẹp nhất sẽ đến trong năm 2026 nhé!</div>
-<audio id="newYearMusic" loop preload="auto">
-  <source src="YTSave%20(mp3cut.net).m4a" type="audio/mp4">
-  <source src="YTSave (mp3cut.net).m4a" type="audio/mp4">
+  <footer class="footer">
+    <span class="footer-note">Một khởi đầu thật đẹp</span>
+    <span class="footer-year" id="footerYear">2027</span>
+  </footer>
+</main>
+<audio id="music" loop autoplay preload="auto">
+  <source src="YTSave%20(mp3cut.net).mp3" type="audio/mpeg">
 </audio>
-<canvas id="fireworks"></canvas>
-
 <script>
-/* ===== STARS ===== */
-for(let i=0;i<300;i++){
-  const s=document.createElement('div');
-  const size=Math.random();
-  if(size<0.5) s.className='star small';
-  else if(size<0.8) s.className='star medium';
-  else s.className='star large';
-  s.style.top=Math.random()*100+'%';
-  s.style.left=Math.random()*100+'%';
-  s.style.animationDelay=Math.random()*3+'s';
-  s.style.animationDuration=(2+Math.random()*2)+'s';
-  document.body.appendChild(s);
-}
+(() => {
+  const year = 2027;
+  document.title = `Happy New Year ${year} 🎆`;
+  document.getElementById('year').textContent = year;
+  document.getElementById('footerYear').textContent = year;
 
-/* ===== COUNTDOWN ===== */
-const h=document.getElementById('hours'),
-m=document.getElementById('minutes'),
-s=document.getElementById('seconds'),
-countdown=document.getElementById('countdown'),
-digit=document.getElementById('digit'),
-btn=document.getElementById('testBtn'),
-music=document.getElementById('newYearMusic');
-
-if(music){
-  const audioFiles=[
-    'YTSave (mp3cut.net).m4a',
-    encodeURIComponent('YTSave (mp3cut.net).m4a'),
-    'YTSave%20(mp3cut.net).m4a'
-  ];
-  let currentIndex=0;
-  function tryLoadAudio(){
-    if(currentIndex>=audioFiles.length) return;
-    music.src=audioFiles[currentIndex];
-    music.load();
+  const countdownDuration = 24 * 60 * 60 * 1000;
+  const deadline = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+  const hoursEl = document.getElementById('hours');
+  const minutesEl = document.getElementById('minutes');
+  const secondsEl = document.getElementById('seconds');
+  const countdown = document.getElementById('countdown');
+  const hero = document.getElementById('hero');
+  function setClock(el, value) {
+    if (el.textContent === value) return;
+    el.textContent = value;
+    el.classList.remove('rolling');
+    void el.offsetWidth;
+    el.classList.add('rolling');
   }
-  music.addEventListener('error',function(e){
-    console.log('Error loading:',audioFiles[currentIndex]);
-    currentIndex++;
-    if(currentIndex<audioFiles.length){
-      tryLoadAudio();
+  let celebrated = false;
+  function tick() {
+    const remaining = Math.max(0, deadline - Date.now());
+    const totalSeconds = Math.ceil(remaining / 1000);
+    setClock(hoursEl, String(Math.floor(totalSeconds / 3600)).padStart(2, '0'));
+    setClock(minutesEl, String(Math.floor(totalSeconds % 3600 / 60)).padStart(2, '0'));
+    setClock(secondsEl, String(totalSeconds % 60).padStart(2, '0'));
+    const progress = Math.min(1, remaining / countdownDuration);
+    countdown.style.setProperty('--ring-angle', `${progress * 360}deg`);
+    if (remaining === 0 && !celebrated) {
+      celebrated = true;
+      document.getElementById('year').textContent = '01/01/2027';
+      countdown.classList.add('done');
+      hero.classList.add('celebrating');
+      document.body.classList.add('celebrating');
+      const shockwave = document.getElementById('shockwave');
+      shockwave.classList.remove('active');
+      void shockwave.offsetWidth;
+      shockwave.classList.add('active');
+      document.getElementById('eyebrow').textContent = 'Chúc mừng năm mới';
+      launchDisplay();
+      clearInterval(timer);
+    }
+  }
+  const timer = setInterval(tick, 200);
+  tick();
+
+  const music = document.getElementById('music');
+  const soundButton = document.getElementById('soundButton');
+  const soundLabel = document.getElementById('soundLabel');
+  music.volume = 0.65;
+  music.play().then(() => {
+    soundLabel.textContent = 'Tắt nhạc';
+    soundButton.setAttribute('aria-pressed', 'true');
+  }).catch(() => {
+    // Browsers may block sound until the visitor interacts with the page.
+    soundLabel.textContent = 'Bật nhạc';
+  });
+  soundButton.addEventListener('click', async () => {
+    if (music.paused) {
+      try {
+        music.volume = 0.65;
+        await music.play();
+        soundLabel.textContent = 'Tắt nhạc';
+        soundButton.setAttribute('aria-pressed', 'true');
+      } catch {
+        soundLabel.textContent = 'Không phát được';
+      }
+    } else {
+      music.pause();
+      soundLabel.textContent = 'Bật nhạc';
+      soundButton.setAttribute('aria-pressed', 'false');
     }
   });
-  music.addEventListener('canplay',function(){
-    console.log('Audio ready:',music.src);
-  });
-  tryLoadAudio();
-  
-  let audioUnlocked=false;
-  function unlockAudio(){
-    if(!audioUnlocked&&music.paused){
-      music.play().then(()=>{
-        music.pause();
-        music.currentTime=0;
-        audioUnlocked=true;
-      }).catch(()=>{});
+
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let width = 0, height = 0, scale = 1, stars = [];
+  const rockets = [], sparks = [], flashes = [];
+  const colors = ['#ffd36e', '#ff719d', '#71d8ff', '#a88bff', '#9be57d', '#fff2cf'];
+  const rand = (min, max) => min + Math.random() * (max - min);
+  function resize() {
+    scale = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    stars = Array.from({ length: Math.min(115, Math.floor(width * height / 10500)) }, () => ({
+      x: Math.random() * width, y: Math.random() * height,
+      r: rand(.45, 1.25), phase: Math.random() * Math.PI * 2, speed: rand(.5, 1.6)
+    }));
+  }
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+
+  function launch() {
+    if (rockets.length >= 4) return;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const x = rand(width * .13, width * .87);
+    rockets.push({ x, y: height + 8, targetX: x + rand(-width * .12, width * .12),
+      targetY: rand(height * .14, height * .43), speed: rand(390, 510),
+      color, trail: [], twinkle: Math.random() * 8 });
+  }
+  function burst(x, y, color) {
+    const type = Math.random();
+    const count = Math.floor(rand(66, 88));
+    const offset = Math.random() * Math.PI * 2;
+    const ring = type < .22;
+    const willow = type > .72;
+    flashes.push({ x, y, color, life: .24, maxLife: .24, radius: rand(70, 115) });
+    for (let i = 0; i < count && sparks.length < 650; i++) {
+      const angle = offset + i / count * Math.PI * 2 + rand(-.035, .035);
+      const speed = ring ? rand(155, 205) : willow ? rand(90, 245) : rand(115, 325);
+      const tint = Math.random() < .15 ? '#fff8e9' : Math.random() < .24 ? colors[Math.floor(Math.random() * colors.length)] : color;
+      sparks.push({ x, y, px: x, py: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        life: willow ? rand(1.55, 2.15) : rand(1.05, 1.65), maxLife: willow ? 2.15 : 1.65,
+        size: rand(1.35, 2.55), color: tint, gravity: willow ? 112 : ring ? 35 : 72,
+        twinkle: Math.random() * 12, shape: false });
+    }
+    // Fine inner sparks make the burst read as a bright, layered flower.
+    for (let i = 0; i < 18 && sparks.length < 650; i++) {
+      const angle = offset + i / 18 * Math.PI * 2;
+      const speed = rand(55, 125);
+      sparks.push({ x, y, px: x, py: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        life: rand(.55, .9), maxLife: .9, size: rand(.8, 1.4), color: '#fff4d4',
+        gravity: 42, twinkle: Math.random() * 12, shape: false });
     }
   }
-  document.addEventListener('click',unlockAudio,{once:true});
-  document.addEventListener('touchstart',unlockAudio,{once:true});
-  document.addEventListener('keydown',unlockAudio,{once:true});
-  
-  window.unlockAudioForMusic=unlockAudio;
-}
-
-let finished=false;
-let countdownTime=30;
-
-function update(){
-  if(countdownTime<=0){ 
-    if(window.unlockAudioForMusic){
-      window.unlockAudioForMusic();
-    }
-    start(); 
-    return; 
-  }
-  h.textContent='00';
-  m.textContent=String(Math.floor(countdownTime/60)).padStart(2,'0');
-  s.textContent=String(countdownTime%60).padStart(2,'0');
-  countdownTime--;
-}
-
-const timer=setInterval(update,1000);
-update();
-
-
-function start(){
-  if(finished) return;
-  finished=true;
-  countdown.classList.add('hide');
-  if(music){
-    if(window.unlockAudioForMusic){
-      window.unlockAudioForMusic();
-    }
-    music.volume=0.7;
-    music.currentTime=0;
-    function playMusic(){
-      const playPromise=music.play();
-      if(playPromise!==undefined){
-        playPromise.then(()=>{
-          console.log('Music playing successfully');
-        }).catch(error=>{
-          console.log('Audio play failed:',error);
-          setTimeout(()=>{
-            music.load();
-            playMusic();
-          },500);
-        });
-      }
-    }
-    setTimeout(()=>{
-      if(music.readyState>=2){
-        playMusic();
-      }else{
-        music.addEventListener('canplaythrough',playMusic,{once:true});
-        music.load();
-      }
-    },100);
-  }
-  startFireworks();
-  animateYear();
-}
-
-/* ===== YEAR CHANGE ===== */
-function animateYear(){
-  digit.classList.add('fly-out');
-
-  setTimeout(()=>{
-    digit.textContent='6';
-    digit.classList.remove('fly-out');
-    digit.classList.add('fly-in');
-    const yearEl = document.getElementById('year');
-    yearEl.classList.add('year-zoom');
-    digit.classList.add('digit-highlight');
-    setTimeout(()=>{
-      yearEl.classList.remove('year-zoom');
-      setTimeout(()=>{
-        yearEl.style.animation='flyUp 3s cubic-bezier(.2,.8,.2,1) forwards';
-        yearEl.classList.add('year-fly-up');
-        setTimeout(()=>{
-          const greeting = document.getElementById('greeting');
-          greeting.classList.add('show');
-          setTimeout(()=>{
-            const wish = document.getElementById('wish');
-            const fullText = wish.textContent;
-            wish.textContent = '';
-            wish.style.opacity = '1';
-            wish.classList.add('typing');
-            let index = 0;
-            function typeChar() {
-              if (index < fullText.length) {
-                wish.textContent = fullText.substring(0, index + 1);
-                index++;
-                setTimeout(typeChar, 50);
-              } else {
-                wish.classList.remove('typing');
-                wish.classList.add('complete');
-              }
-            }
-            typeChar();
-          }, 2000);
-        }, 1500);
-      }, 800);
-    }, 1200);
-  }, 3000);
-}
-
-/* ===== FIREWORKS (ĐẸP HƠN) ===== */
-const c=document.getElementById('fireworks'),
-ctx=c.getContext('2d');
-c.width=innerWidth; c.height=innerHeight;
-
-let particles=[];
-
-function Firework(){
-  this.x=Math.random()*c.width;
-  this.y=c.height;
-  this.t=Math.random()*c.height/2;
-  this.vy=8;
-  this.exploded=false;
-  const hue=Math.random()*360;
-  this.color=`hsl(${hue},100%,65%)`;
-  this.color2=`hsl(${(hue+60)%360},100%,65%)`;
-  this.trail=[];
-}
-
-function Particle(x,y,colors){
-  this.x=x; this.y=y;
-  const angle=Math.random()*Math.PI*2;
-  const speed=Math.random()*10+5;
-  this.vx=Math.cos(angle)*speed;
-  this.vy=Math.sin(angle)*speed;
-  this.life=100;
-  this.maxLife=100;
-  this.color=colors[Math.floor(Math.random()*colors.length)];
-  this.size=Math.random()*4+2;
-  this.gravity=0.1;
-}
-
-let fireworks=[];
-
-function startFireworks(){
-  setInterval(()=>{
-    if(fireworks.length<5){
-      fireworks.push(new Firework());
-    }
-  },1000);
-}
-
-function draw(){
-  ctx.fillStyle='rgba(0,0,0,.2)';
-  ctx.fillRect(0,0,c.width,c.height);
-
-  fireworks.forEach((f,i)=>{
-    if(!f.exploded){
-      f.trail.push({x:f.x,y:f.y});
-      if(f.trail.length>5) f.trail.shift();
-      
-      if(f.trail.length>1){
-        const gradient=ctx.createLinearGradient(f.trail[0].x,f.trail[0].y,f.x,f.y);
-        gradient.addColorStop(0,f.color.replace('65%','40%'));
-        gradient.addColorStop(1,f.color);
-        ctx.strokeStyle=gradient;
-        ctx.lineWidth=2.5;
-        ctx.lineCap='round';
-        ctx.shadowBlur=6;
-        ctx.shadowColor=f.color;
-        ctx.beginPath();
-        ctx.moveTo(f.trail[0].x,f.trail[0].y);
-        for(let j=1;j<f.trail.length;j++){
-          ctx.lineTo(f.trail[j].x,f.trail[j].y);
+  const glyphCache = new Map();
+  function glyphPoints(text, font) {
+    const key = text + font;
+    if (glyphCache.has(key)) return glyphCache.get(key);
+    const shapeCanvas = document.createElement('canvas');
+    shapeCanvas.width = 440;
+    shapeCanvas.height = 180;
+    const shapeCtx = shapeCanvas.getContext('2d', { willReadFrequently: true });
+    shapeCtx.clearRect(0, 0, shapeCanvas.width, shapeCanvas.height);
+    shapeCtx.fillStyle = '#fff';
+    shapeCtx.textAlign = 'center';
+    shapeCtx.textBaseline = 'middle';
+    shapeCtx.font = font;
+    shapeCtx.fillText(text, shapeCanvas.width / 2, shapeCanvas.height / 2);
+    const pixels = shapeCtx.getImageData(0, 0, shapeCanvas.width, shapeCanvas.height).data;
+    const points = [];
+    let minX = shapeCanvas.width, minY = shapeCanvas.height, maxX = 0, maxY = 0;
+    for (let y = 0; y < shapeCanvas.height; y += 4) {
+      for (let x = 0; x < shapeCanvas.width; x += 4) {
+        if (pixels[(y * shapeCanvas.width + x) * 4 + 3] > 150) {
+          points.push([x, y]);
+          minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+          minY = Math.min(minY, y); maxY = Math.max(maxY, y);
         }
-        ctx.stroke();
-        ctx.shadowBlur=0;
-      }
-      
-      const gradient=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,3);
-      gradient.addColorStop(0,f.color);
-      gradient.addColorStop(0.5,f.color.replace('65%','75%'));
-      gradient.addColorStop(1,f.color.replace('65%','30%'));
-      ctx.fillStyle=gradient;
-      ctx.shadowBlur=12;
-      ctx.shadowColor=f.color;
-      ctx.beginPath();
-      ctx.arc(f.x,f.y,3,0,Math.PI*2);
-      ctx.fill();
-      ctx.shadowBlur=0;
-      
-      f.y-=f.vy;
-      if(f.y<=f.t){
-        f.exploded=true;
-        const colors=[f.color,f.color2];
-        for(let j=0;j<50;j++)
-          particles.push(new Particle(f.x,f.y,colors));
-        fireworks.splice(i,1);
       }
     }
-  });
+    const span = Math.max(maxX - minX, maxY - minY, 1);
+    const stride = Math.max(1, Math.ceil(points.length / 175));
+    const normalized = points.filter((_, i) => i % stride === 0).map(([x, y]) => ({
+      x: (x - (minX + maxX) / 2) / span,
+      y: (y - (minY + maxY) / 2) / span
+    }));
+    glyphCache.set(key, normalized);
+    return normalized;
+  }
+  function glyphBurst(text, x, y, spread, color, font) {
+    const points = glyphPoints(text, font);
+    for (const point of points) {
+      if (sparks.length >= 650) break;
+      const originX = x + rand(-12, 12), originY = y + rand(-12, 12);
+      sparks.push({ x: originX, y: originY, originX, originY,
+        targetX: x + point.x * spread, targetY: y + point.y * spread,
+        age: 0, formDuration: .9, shape: true,
+        life: 1.9, maxLife: 1.9, size: rand(1.3, 2.2), color,
+        gravity: 0, twinkle: Math.random() * 12 });
+    }
+  }
+  function paint(now, dt) {
+    // Fade the previous frame instead of clearing it; this leaves soft, natural firework trails.
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,.17)';
+    ctx.fillRect(0, 0, width, height);
+    ctx.globalCompositeOperation = 'source-over';
+    // Quiet background stars keep the center readable.
+    for (const star of stars) {
+      const alpha = .25 + (Math.sin(now * .001 * star.speed + star.phase) + 1) * .24;
+      ctx.globalAlpha = alpha * .2;
+      ctx.fillStyle = '#fff8e9';
+      ctx.beginPath(); ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'lighter';
 
-  particles.forEach((p,i)=>{
-    const alpha=p.life/p.maxLife;
-    const gradient=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.size*alpha);
-    gradient.addColorStop(0,p.color);
-    gradient.addColorStop(0.5,p.color.replace('65%','75%'));
-    gradient.addColorStop(1,p.color.replace('65%','40%'));
-    ctx.fillStyle=gradient;
-    ctx.globalAlpha=alpha;
-    ctx.shadowBlur=8*alpha;
-    ctx.shadowColor=p.color;
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.size*alpha,0,Math.PI*2);
-    ctx.fill();
-    ctx.globalAlpha=1;
-    ctx.shadowBlur=0;
-    p.x+=p.vx; p.y+=p.vy;
-    p.vy+=p.gravity;
-    p.vx*=0.98;
-    p.vy*=0.98;
-    p.life--;
-    if(p.life<=0) particles.splice(i,1);
-  });
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const rocket = rockets[i];
+      rocket.trail.push({ x: rocket.x, y: rocket.y });
+      if (rocket.trail.length > 13) rocket.trail.shift();
+      const steer = Math.min(1, dt * 1.8);
+      rocket.x += (rocket.targetX - rocket.x) * steer;
+      rocket.y -= rocket.speed * dt;
+      for (let j = 1; j < rocket.trail.length; j++) {
+        const a = j / rocket.trail.length;
+        ctx.beginPath();
+        ctx.moveTo(rocket.trail[j - 1].x, rocket.trail[j - 1].y);
+        ctx.lineTo(rocket.trail[j].x, rocket.trail[j].y);
+        ctx.strokeStyle = j > rocket.trail.length - 3 ? '#fff8e9' : rocket.color;
+        ctx.globalAlpha = a * .72;
+        ctx.lineWidth = .7 + a * 1.5;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+      ctx.globalAlpha = .35 + Math.sin(now * .02 + rocket.twinkle) * .1;
+      ctx.fillStyle = rocket.color;
+      ctx.beginPath(); ctx.arc(rocket.x, rocket.y, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#fffdf6';
+      ctx.beginPath(); ctx.arc(rocket.x, rocket.y, 2.1, 0, Math.PI * 2); ctx.fill();
+      if (rocket.y <= rocket.targetY) {
+        burst(rocket.x, rocket.y, rocket.color);
+        rockets.splice(i, 1);
+      }
+    }
+    for (let i = flashes.length - 1; i >= 0; i--) {
+      const flash = flashes[i];
+      flash.life -= dt;
+      if (flash.life <= 0) { flashes.splice(i, 1); continue; }
+      const alpha = flash.life / flash.maxLife;
+      const radius = flash.radius * (1 - alpha * .35);
+      const glow = ctx.createRadialGradient(flash.x, flash.y, 0, flash.x, flash.y, radius);
+      glow.addColorStop(0, 'rgba(255,250,232,.9)');
+      glow.addColorStop(.16, flash.color);
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.globalAlpha = alpha * .75;
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(flash.x, flash.y, radius, 0, Math.PI * 2); ctx.fill();
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.life -= dt;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      if (p.shape) {
+        p.age += dt;
+        const t = Math.min(1, p.age / p.formDuration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        p.x = p.originX + (p.targetX - p.originX) * eased;
+        p.y = p.originY + (p.targetY - p.originY) * eased;
+      } else {
+        p.px = p.x; p.py = p.y;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += p.gravity * dt;
+        const drag = Math.pow(.986, dt * 60);
+        p.vx *= drag; p.vy *= drag;
+      }
+      const fade = Math.min(1, p.life / .2) * Math.min(1, p.life / p.maxLife * 1.8);
+      const flicker = .78 + Math.sin(now * .018 + p.twinkle) * .22;
+      ctx.globalAlpha = fade * flicker;
+      ctx.fillStyle = p.color;
+      if (!p.shape) {
+        ctx.beginPath();
+        ctx.moveTo(p.px, p.py);
+        ctx.lineTo(p.x, p.y);
+        ctx.lineWidth = Math.max(.55, p.size * .7 * fade);
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = p.color;
+        ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(.25, p.size * fade), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
 
-  requestAnimationFrame(draw);
-}
-draw();
+  let displayStarted = false;
+  let previous = performance.now();
+  let nextLaunch = 0;
+  let nextShape = 0;
+  let shapeIndex = 0;
+  function frame(now) {
+    const dt = Math.min((now - previous) / 1000, .035);
+    previous = now;
+    if (displayStarted && now >= nextLaunch) {
+      const salvo = Math.random() < .34 ? 2 : 1;
+      for (let i = 0; i < salvo; i++) setTimeout(launch, i * 150);
+      nextLaunch = now + rand(850, 1280);
+    }
+    if (displayStarted && now >= nextShape) {
+      if (shapeIndex % 2 === 0) {
+        glyphBurst('2027', width * .2, height * .3, Math.min(width * .36, 380), '#ffd36e', 'bold 112px Georgia');
+      } else {
+        glyphBurst('🐐', width * .8, height * .3, Math.min(width * .28, 300), '#9be5ff', '120px "Segoe UI Emoji", sans-serif');
+      }
+      shapeIndex++;
+      nextShape = now + 10500;
+    }
+    paint(now, dt);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  function launchDisplay() {
+    if (displayStarted) return;
+    displayStarted = true;
+    nextShape = performance.now() + 1700;
+    for (let i = 0; i < 4; i++) setTimeout(launch, i * 190);
+  }
+})();
 </script>
 </body>
 </html>
-
-
